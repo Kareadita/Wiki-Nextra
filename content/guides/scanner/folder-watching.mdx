@@ -26,7 +26,7 @@ A folder is scanned 30 seconds after its last change. If changes keep coming, it
 
 Kavita looks at what kind of mount each folder is on:
 
-- **Network mount:** the library uses Polling from the start. One folder on a network mount makes the whole library poll. Kavita treats these as network mounts: `cifs`, `smb3`, `smbfs`, `nfs`, `nfs4`, `9p`, `virtiofs`, `fakeowner`, `afpfs`, `webdav`, `macfuse`, `osxfuse` and anything starting with `fuse.`
+- **Network mount:** the library uses Polling from the start. One folder on a network mount makes the whole library poll. On Windows, a UNC path (`\\NAS\Manga`) and a mapped network drive (`Z:\` pointing at a share) are network mounts. On Linux and macOS, Kavita treats these as network mounts: `cifs`, `smb3`, `smbfs`, `nfs`, `nfs4`, `9p`, `virtiofs`, `fakeowner`, `afpfs`, `webdav`, `macfuse`, `osxfuse` and anything starting with `fuse.`
 - **Any other mount:** the library starts in **Testing**. Kavita uses the watcher and checks it against each scan. Once the watcher has seen the changes of 3 scans, and one full library scan found nothing it missed, the status becomes **Watching**.
 
 ### When the watcher fails [#when-the-watcher-fails]

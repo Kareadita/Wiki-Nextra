@@ -111,7 +111,7 @@ If *Sync user settings with OIDC roles* is enabled, Kavita will derive user role
 Kavita recognizes the following roles directly:
 
 - All standard [roles](/guides/admin-settings/users#roles), such as `Login`, `Download`, etc.
-- Library access: `library-<LibraryName>` (e.g., `library-Manga`)
+- Library access: `library-<LibraryName>` (e.g., `library-Manga`). From 0.9.2 a library can also be named with hyphens for spaces (`library-Light-Novels` for "Light Novels") or by its id (`library-1`)
 - Age restriction: `age-restriction-<Rating>` (e.g., `age-restriction-KidsToAdults`)
 - To allow unknown ratings: `age-restriction-include-unknowns`
 
@@ -170,7 +170,7 @@ Authentik uses some different terminology than what we provide.
 - **Authority**: While Kavita refers to authority as the url that it gets the provider information, Authentik refers to this URL as `OpenID Configuration Issuer`.
 
 To use the OIDC-Managed permissions, you will need to setup a `Property Mapping` within Authentik. Once a user group (such as `kavita-user`) is created, assign roles to this group for authentication and library access.
-Use a set prefix (such as `kavita-`) for the role names. Any unicode or spaces used in library names should be used as-is.
+Use a set prefix (such as `kavita-`) for the role names. Any unicode or spaces used in library names should be used as-is, or written with hyphens for spaces, or replaced by the library's id.
 
 In Authentik, configure the following:
 - Create a new `Scope Mapping` Property Mapping with the following `Expression` to return the list of `Roles` that are assigned to the User Group. In the example below, this will pull all roles that start with `kavita-`.

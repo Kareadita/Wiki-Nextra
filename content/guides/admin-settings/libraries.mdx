@@ -93,6 +93,10 @@ Pick the folders you want added to your library using the folder picker. A libra
   Docker users: If you don't see your mounted folder at first make sure to check `/` for it. 
 </Callout>
 
+#### Network shares on Windows <TagBadge major={0} minor={9} patch={2} /> [#network-shares-on-windows]
+
+A Windows server can use a network share by its UNC path, for example `\\NAS\Comics`, without mapping it to a drive letter first. Type the path into the folder picker's path box. Before 0.9.2, Kavita cut `\\NAS\Comics` down to `\NAS\Comics`, which Windows read as `C:\NAS\Comics`.
+
 #### Folder Watching <TagBadge major={0} minor={9} patch={2} /> [#folder-watching]
 
 Folder watching lets Kavita know when a file has been added or modified in your library and update it in your Kavita instance. A folder is scanned 30 seconds after its last change, and at most 10 minutes after the first change if changes keep coming. A polled library also waits for its next pass.
@@ -109,7 +113,7 @@ The **Status** line below it shows what is happening now, with a **Retry** butto
 If libraries share folders, a folder in two libraries is polled if either library polls.
 
 <Callout type="info" emoji="🐳">
-  File Watcher does not work on Docker on a network share, Docker Desktop host folders (including Docker on Windows over WSL2) or FUSE pools. Automatic uses Polling on these instead. [See Issue on Github](https://github.com/Kareadita/Kavita/issues/1714)
+  File Watcher does not work on Docker on a network share, Docker Desktop host folders (including Docker on Windows over WSL2), Windows network shares (UNC paths and mapped network drives) or FUSE pools. Automatic uses Polling on these instead. [See Issue on Github](https://github.com/Kareadita/Kavita/issues/1714)
 </Callout>
 
 ### Library Cover

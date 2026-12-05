@@ -120,8 +120,9 @@ During the analyze files task, Kavita will open epub files and count the number 
 In-depth overview on how the scan loop works
 
 ### Step 1: Validate if Kavita needs to scan
-- On all scans, Kavita will validate that all library folders are not empty and can be accessed. If they cannot, the scan is aborted.
-- For a series scan, Kavita also checks that the drive holding the series is still mounted. If the drive is there but the series folder was deleted, the scan goes on and removes the series once none of its files exist.
+- On all scans, Kavita checks that every library folder is not empty and can be read. If one is empty, can't be read, or its drive is disconnected, the scan is aborted.
+- A library folder that no longer exists, on a drive that is still connected, does not stop the scan. For example, a library with the folders `/manga` and `/manga2` where `/manga2` was deleted: the scan goes on with `/manga`, keeps every series that only lived in `/manga2`, and shows `Root folders not found, series only there were kept. Fix or remove them in library settings: /manga2`. Only when every library folder is gone does the scan stop, with `Library folders can't be reached`.
+- A series scan never deletes the series. If none of its files are found, the scan stops and shows `{series} folder is missing. Delete the series or scan the library.` A library scan, or **Delete** from the series' actions menu, removes it.
 
 ### Step 2: Scan the directories
 - The scanner is pretty smart, it avoids as much work as possible by default. 
@@ -149,7 +150,7 @@ In-depth overview on how the scan loop works
 
 #### Notes
 - Having multiple series in one folder is not supported but does work. There are some caveats to this. If there exists a series in that folder that utilizes the LocalizedSeries ComicInfo tag, then the series may group unexpectedly. This will be informed to the user via the Log file. In addition, a change in a folder shared by several series makes Folder Watching run a library scan instead of a series scan, so the change is picked up, just more slowly.
-- If a series folder is no longer on the disk, a series scan or a library scan will delete the series, as long as the drive is still mounted.
+- If a series folder is no longer on the disk, a library scan deletes the series, as long as the drive is still mounted. A series scan does not: it stops and asks you to delete the series or scan the library.
 - Renaming or moving a file is picked up by a scan, because the old name is missing from the folder. Creating a blank `.txt` file no longer forces a re-read, since a scan only compares files the library can read. A library using [Polling](/guides/scanner/folder-watching#polling) is different: it uses folder times to decide which folders to check between scans.
 
 ## Good to Know
@@ -205,4 +206,4 @@ Scans show in the event widget in the navigation bar, so you don't need to read 
 - **Problem files:** `Problem files: 3 (1 new)` counts files with a [media issue](/guides/admin-settings/mediaissues). Use `Show problem files` or `Open Media Issues` to see them.
 - **Queued scans:** scans run one at a time, in the order they were asked for. A second request shows as queued until its turn.
 - **Up Next:** `Check {folder}` is a scan waiting on a change that [Folder Watching](/guides/scanner/folder-watching) saw.
-- **Errors:** `{library} scan failed`, `Couldn't update {series}` and `Couldn't remove deleted series from {library}`. If one library fails during a scan of all libraries, the others are still scanned.
+- **Errors:** `{library} scan failed`, `Scan of "{series}" in {library} failed`, `Couldn't update {series}` and `Couldn't remove deleted series from {library}`. If one library fails during a scan of all libraries, the others are still scanned.

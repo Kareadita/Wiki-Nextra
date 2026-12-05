@@ -2,6 +2,7 @@
 title: Customization
 description: Reorder and hide the items on your Dashboard and Side Nav, and add Smart Filters and External Sources to them.
 ---
+import { TagBadge } from '../../../components/TagBadge'
 
 # Customization
 
@@ -21,6 +22,13 @@ The side nav also will only show 10 items + Home item at any given time, everyth
 
 ### Dashboard
 Kavita allows each user to customize their own Dashboard by customizing the order of Streams, turning them on/off, and creating a Stream from a Smart Filter. These customizations along with Smart Filters give each user the ability to customize Kavita to their liking. Don't like the way Kavita's On Deck works? Build your own, turn off Kavita's and place your own there. The same features of clicking on the Stream's title to load a full page filtered view still work for everything.
+
+#### On Deck windows <TagBadge major={0} minor={9} patch={2} /> [#on-deck-windows]
+Each user sets what On Deck shows in Preferences:
+- **On Deck Last Progress (days)**: a series you read within this many days shows up. Default 30.
+- **On Deck Last Chapter Add (days)**: a series you are reading that got a new chapter within this many days shows up. Default 7.
+
+These used to be server settings. The upgrade to 0.9.2 copies the server's values to every user.
 
 ! Note: Smart Filter-based streams will run the smart filter query, so you can edit the smart filter at any given time (via User Settings -> Smart Filter or Clicking on the stream title). 
 ! Note: The order of your dashboard will change your OPDS feed. A smart filter section will also be available if you have any.
