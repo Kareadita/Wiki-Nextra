@@ -2,11 +2,13 @@
 description: Schedule library scans, backups and cleanup with cron, and run one-off tasks like converting media to a new format or busting the Kavita+ cache.
 ---
 import { Callout } from 'nextra/components'
+import { TagBadge } from '../../../components/TagBadge'
 
 # Tasks Tab
-![Media](../../../public/guides/admin-settings/admin-settings-tasks.png "Tasks page in Admin Settings")
 
 ## Recurring Tasks
+
+![Recurring Tasks](../../../public/guides/admin-settings/admin-settings-tasks.png "Recurring tasks in Admin Settings")
 
 Recurring tasks can customize their run time with cron jobs. [Check your cron](https://www.crontab.guru) syntax first before saving. 
 
@@ -28,7 +30,12 @@ You can set the frequency that you want Kavita to backup its database and files.
 
 Kavita has a handful of processes that it needs to clean up eventually. This does tasks like reclaiming disk space and clearing out temp files.
 
+#### Reading List & Collection Covers <TagBadge major={0} minor={9} patch={2} /> [#reading-list-collection-covers]
+Rebuilds the cover Kavita makes for a reading list or collection that has no custom cover, from its items' covers. Defaults to daily at 5 AM, an hour after the Reading List Sync.
+
 ## Ad-hoc Tasks
+
+![Ad-hoc Tasks](../../../public/guides/admin-settings/admin-settings-tasks-adhoc.png "Ad-hoc tasks in Admin Settings")
 
 These are one-off tasks that you are able to run at any time. They do not have a schedule. 
 
@@ -39,10 +46,6 @@ If you have changed the [Save Media As](/guides/admin-settings/media#save-media-
 #### Bust Cache
 
 For Kavita+ users to clear out the K+ cache. This might be needed if a series matches the wrong series and keeps showing back up.
-
-#### Bust Locale Cache
-
-This can fix issues with localization strings not showing correctly after an update.
 
 #### Clear Reading Cache
 
@@ -59,6 +62,10 @@ Same as the [Kavita Backup](#kavita-backup) scheduled task, but lets you run it 
 #### Download Logs
 
 Compiles all log files into a zip and downloads it. Useful if you're remote to your instance and need logs.
+
+#### Create Debug Export <TagBadge major={0} minor={9} patch={2} /> [#create-debug-export]
+
+Builds a zip for the Kavita team when you report a problem: the database, the last 5 days of logs, and system info (OS, disk speed, Kavita+ status). Passwords, API keys, emails, usernames and IP addresses are replaced. File paths, library names and series names are kept. When it is ready, the event widget shows **Debug export ready** with a **Download** button. The zip is deleted after 24 hours.
 
 #### Analyze Files
 

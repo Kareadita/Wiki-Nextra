@@ -34,6 +34,8 @@ A match is auto selected if there is exactly one 100% match, or if there is exac
 
 From Series Actionable menu, you can trigger the `Match` modal to Fix an incorrect match, repull metadata, or tell Kavita to stop matching a series (opts out of scrobbling). 
 
+Admins also get a **Bad match** button in the modal. It clears all of the series' external ids and searches again.
+
 In the example here, you can see that Kavita+ is searching against Mangabaka for a manga and that there is one result. Within this series are 2 editions (editions have different Volume metadata, description, and covers). 
 I've selected the edition `paperback` which will attempt to download higher quality covers along with metadata. Some editions have different volume counts (Omnibus) and will affect Publication Status.
 
@@ -50,27 +52,27 @@ showing all series and their underlying status.
 
 Kavita maps MangaBaka relationship types to the closest supported Kavita relationship kind.
 
-| MangaBaka Relationship           | Kavita               |
-|----------------------------------|----------------------|
-| `Adaptation`                     | `Adaptation`         |
-| `Alternative`                    | `AlternativeSetting` |
-| `Cameo`                          | `Cameo`              |
-| `CharacterFocus`                 | `Cameo`              |
-| `Compilation`                    | `Compilation`        |
-| `Contains`                       | `Contains`           |
-| `Crossover`                      | `Other`              |
-| `Expansion`                      | `AlternativeVersion` |
-| `Main`                           | `Parent`             |
-| `Parent`                         | `Parent`             |
-| `Parody`                         | `Doujinshi`          |
-| `Prequel`                        | `Prequel`            |
-| `Reboot`                         | `AlternativeVersion` |
-| `Remake`                         | `AlternativeVersion` |
-| `Sequel`                         | `Sequel`             |
-| `Series`                         | `Series`             |
-| `SideStory`                      | `SideStory`          |
-| `Source`                         | `Source`  (Ignored)  |
-| `SpinOff`                        | `SpinOff`            |
-| `Summary`                        | `AlternativeVersion` |
-| `Uncollected`                    | `Other`              |
-| Any other / unknown relationship | `Other`              |
+| MangaBaka Relationship | Kavita |
+|---|---|
+| `Adaptation` | `Adaptation` |
+| `Alternative` | `AlternativeSetting` |
+| `Cameo` | `Cameo` |
+| `CharacterFocus` | `Cameo` |
+| `Compilation` | `Compilation` |
+| `Contains` | `Contains` |
+| `Crossover` | `Other` |
+| `Expansion` | `AlternativeVersion` |
+| `Main` | `Parent` |
+| `Parent` | `Parent` |
+| `Parody` | `Doujinshi` |
+| `Prequel` | `Prequel` |
+| `Reboot` | `AlternativeVersion` |
+| `Remake` | `AlternativeVersion` |
+| `Sequel` | `Sequel` |
+| `Series` | `Series` |
+| `SideStory` | `SideStory` |
+| `Source` | `Source`  (Ignored) |
+| `SpinOff` | `SpinOff` |
+| `Summary` | `AlternativeVersion` |
+| `Uncollected` | `Other` |
+| Any other / unknown relationship | `Other` |

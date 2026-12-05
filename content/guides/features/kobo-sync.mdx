@@ -18,6 +18,8 @@ Kavita can be used as a sync server for your Kobo, taking over the role of the o
 - Precise 2-way progress sync
 - 1-way tag sync (Kavita Collections & Reading lists to Kobo Tags)
 - 2-way annotation sync
+- 2-way review sync, plus external reviews <KavitaPlusBadge />
+- Comics and manga converted for each Kobo's screen (see [Configure a Kobo](#configure-a-kobo))
 - Recommendations <KavitaPlusBadge />
 
 
@@ -29,19 +31,23 @@ Kavita can be used as a sync server for your Kobo, taking over the role of the o
 
 Before anything else set the [hostname](/guides/admin-settings/general#host-name) to ensure all requests reach your Kavita instance. This should be the same value as you'll use in the next step.
 
+If no hostname is set, the Kobo Sync settings page shows a warning, and admins can set it right there.
+
 Connect your Kobo to your computer, and open `.kobo/Kobo/Kobo eReader.conf`. Under `[OneStoreServices]`, find or create the following line:
 
 ```
 api_endpoint=https://storeapi.kobo.com
 ```
 
-Then replace `https://storeapi.kobo.com` with your Kavita URL, followed by `/kobo/` and your Auth key:
+Then replace `https://storeapi.kobo.com` with the **Kobo Sync url** from Account > Kobo Sync. It is ready to paste, and looks like this:
 
 ```
 api_endpoint=https://kavita.example.com/kobo/<AuthKey>
 ```
 
-See [Auth key](/guides/user-settings/3rdpartyclients#auth-key) for how to find yours.
+![Kobo Sync setup](../../../public/guides/features/kobo_sync_setup.png)
+
+Every user has a short auth key named "Kobo Sync" for this, and the page lets you pick a different key. See [Auth key](/guides/user-settings/3rdpartyclients#auth-key) for more on keys.
 
 <Callout type="warning">
     It is recommended to only use Kobo Sync over https!
@@ -76,6 +82,12 @@ Smart filters will be supported in the future!
 
 ![Kobo Sync Sync sources](../../../public/guides/features/kobo_sync_sources.png)
 
+### On Deck Tag
+
+Default: `Enabled`
+
+Sends your On Deck (the chapters you are currently reading) to your Kobo as a tag named "On Deck". Turning it off removes the tag.
+
 ### Sync Item Limit
 
 The maximum number of items sent to your Kobo per sync request, between 25 and 100. Default: `100`
@@ -96,6 +108,10 @@ Progress you make in Kavita's reader reaches your Kobo about 5 minutes later, at
 
 Annotations for chapters are synced between Kavita and Kobo.
 
+### Review sync
+
+A review you write on your Kobo is saved in Kavita, and your Kobo shows Kavita's reviews for the book. Other users' reviews show only when their social preferences share them. With Kavita+ <KavitaPlusBadge />, external reviews show too.
+
 ### Recommendations <KavitaPlusBadge /> [#recommendations]
 
 Recommendations only show up on your Kobo when syncing a collection. For each recommended series not yet in your collection, Kavita sends the first book.
@@ -105,13 +121,52 @@ If you want to read it, click add/restore on your Kobo: the series is added to y
     The management collection must be configured for recommendations to show up
 </Callout>
 
-## Sync points
+## Kobo Devices
 
-Each Kobo gets a sync point associated with it. This remembers which chapters, progress, and tags were last synced to the device.
+Each Kobo that syncs shows in the Kobo Devices table on the Kobo Sync settings page, with its name and model (Device) and its screen settings (Display). Kavita remembers which chapters, progress, and tags were last synced to each device.
 
 ![Kobo Sync Devices](../../../public/guides/features/kobo_sync_devices.png)
 
-To force a completely new sync, you can delete one here.
+- Use the gear to rename a Kobo or change how comics are converted for it (see [Configure a Kobo](#configure-a-kobo)). A Kobo that has not synced since the upgrade to 0.9.2 shows **Not set up yet** and has no gear until its next sync.
+- **Forget device** makes the Kobo start a fresh sync the next time it connects. It also removes the Kobo's conversion settings.
+
+## Configure a Kobo [#configure-a-kobo]
+
+Archives (cbz, cbr, ...) and image chapters are converted into a fixed-layout kepub when your Kobo downloads them: one page per screen, right-to-left page order for manga (from the series' reading profile), the chapter's cover, and a table of contents. The table of contents has one entry per page up to 30 pages, otherwise one per 20 pages, or one per chapter for a volume made of several archives. Each page is processed for that Kobo's screen with the settings below.
+
+The first time a Kobo syncs, Kavita picks a preset from its model. The settings, from the gear in the Kobo Devices table:
+
+![Configure a Kobo](../../../public/guides/features/kobo_sync_configure.png)
+![Configure a Kobo, image processing](../../../public/guides/features/kobo_sync_configure_image.png)
+
+| Setting | What it does | Default |
+|---|---|---|
+| Name | The Kobo's name, unique per user | The model |
+| Preset | Screen size and color for a model: Libra Colour, Clara Colour, Libra 2 / Libra H2O, Clara BW / Clara 2E / Clara HD, Sage / Forma, Elipsa / Aura ONE, or Custom to set Width and Height yourself | From the model |
+| Grayscale | Turn pages gray. Use this for a black and white screen; it also makes files smaller | From the preset |
+| Reading Direction | Use Reading Profile, Left to Right, or Right to Left | Use Reading Profile |
+| Image Quality | JPEG quality of each page, 70 to 100. Higher looks better but makes larger files | 80 |
+| Crop Margins | Off, Margins, or Margins and Page Numbers. Trims the empty border so the art fills more of the screen, never more than 10% from a side | Margins and Page Numbers |
+| Two-Page Spreads | Leave as Is, Split, Rotate, or Split and Rotate. Split cuts a spread into two pages in reading order; Rotate turns it sideways. Very wide pages are rotated instead of split | Leave as Is |
+| Enlarge Small Pages | Scale up pages smaller than the screen | Off |
+| Auto Contrast | Stretch each page so its darkest gray becomes black and its lightest becomes white | On |
+| Black Level | Ignore stray dark specks when finding the black point. Needs Auto Contrast | On |
+| Adjust Gamma | 0.1 to 2.5. Below 1 lightens the mid-grays, above 1 darkens them | Not set |
+
+An admin sets the defaults a new Kobo starts with, and can turn image processing off for the whole server (see [Default Kobo Settings](/guides/admin-settings/general#default-kobo-settings)). When it is off, the image settings are shown but can't be changed.
+
+<Callout type="info">
+    Changes apply to new downloads only. A book already on your Kobo keeps its old settings: remove it from the Kobo and download it again.
+</Callout>
+
+### Converted pages look small
+
+On the Kobo, a converted comic shows the reading header and footer on every page but the cover, and the page shrinks to fit between them. This is a Kobo reading setting:
+
+- While reading, tap the middle of the screen, tap the gear (Reading settings), change the footer display and turn off the progress bar.
+- For page numbers in the margin, go to Settings > Reading settings and uncheck "Show Adobe EPUB page numbers".
+
+With the header, footer and page numbers off, the page fills the screen height.
 
 ### Restore removed books
 
