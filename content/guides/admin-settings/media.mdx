@@ -1,5 +1,5 @@
 ---
-description: Choose the image format for covers and bookmarks (PNG, WebP or AVIF), the cover image size, the bookmarks folder and the Kepubify path.
+description: Choose the image format for covers and bookmarks (PNG, WebP, AVIF or JPEG), the cover image size, the bookmarks folder and the Kepubify path.
 ---
 import { Callout } from 'nextra/components'
 import { TagBadge } from '../../../components/TagBadge'
@@ -10,11 +10,14 @@ import { TagBadge } from '../../../components/TagBadge'
 ### Save Media As
 
 This setting tells Kavita what image format to use when creating thumbnails, covers and bookmarks. 
-The 3 choices are:
+The 4 choices are:
 
 * PNG (default)
 * WebP
 * AVIF
+* JPEG <TagBadge major={0} minor={9} patch={2} />
+
+You can switch between any of them later, including back to PNG.
 
 You should check the compatibility of the devices and browsers your users have before picking a format.
 
@@ -50,5 +53,7 @@ Options are:
 ### Bookmarks Directory
 
 This setting lets you change where Kavita stores bookmarks the users create. Since making bookmarks saves a copy of the page outside of the initial library, this will take up additional space.
+
+Changing the folder moves the existing bookmark images into the new one. If the new folder already has a file with the same name, that image stays in the old folder, and the event widget says how many were moved and how many stayed.
 
 Changing this lets you store the bookmarks in a spot that has access to a larger pool of storage.

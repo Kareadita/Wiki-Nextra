@@ -33,8 +33,11 @@ To modify any of your devices you can use the appropriate buttons. Pressing edit
 
 ### Client Devices
 
-A client device is any device used to access Kavita on your behalf. A user can rename their device to uniquely identify it. Kavita will attempt to parse as much information out of the User-Agent 
-as possible and will track last seen and authentication mechanism. 
+A client device is any device used to access Kavita on your behalf. A user can rename their device to uniquely identify it; each of your devices needs a different name.
+
+From 0.9.2, devices are grouped by type in sections you can collapse: **E-readers** (Kobo), **Browsers** (the web app and plain browsers), **Reading apps** (KOReader, Panels, Librera, OPDS), **Tooling** (scripts and API tools like Postman, curl, Python and PowerShell) and **Unknown**. The upgrade sorts existing devices into these groups once and renames the ones that still have their generated name, for example to "Chrome on Windows" or "Postman".
+
+Kavita will attempt to parse as much information out of the User-Agent as possible and will track last seen and authentication mechanism. 
 
 ![ClientDevice](../../../public/guides/user-settings/user-settings-client-device.png)
 

@@ -24,6 +24,8 @@ Check the [API](https://www.kavitareader.com/docs/api/#/) documentation to see w
 
 An Auth Key can be created with a custom expiration, name, and key length. For 3rd party clients, like Koreader, it is recommended to have a non-expiring short key.
 
+Every user also has a "Kobo Sync" key, used by [Kobo Sync](/guides/features/kobo-sync). **Rotate all** gives every key a new value at once. Every app using a key, your Kobo included, stops working until you give it the new key.
+
 If an app calls for an OPDS url, you can sub the auth key in for the opds key.
 
 ### OPDS URL

@@ -86,15 +86,25 @@ Default: `Enabled`
 
 System wide setting to turn on or off Kobo Sync for all users on the server. See this [page](/guides/features/kobo-sync) for how it works.
 
-<<<<<<< HEAD
-### Folder Watching <TagBadge major={0} minor={9} patch={2} /> [#folder-watching]
-=======
+### Default Kobo Settings <TagBadge major={0} minor={9} patch={2} /> [#default-kobo-settings]
+
+The image settings a Kobo starts with on its first sync (see [Configure a Kobo](/guides/features/kobo-sync#configure-a-kobo)). The Kobo's own model still sets its screen size and color, and Kobos already set up keep their settings.
+
+![Default Kobo Settings](../../../public/guides/admin-settings/admin-settings-kobo-defaults.png)
+
+The same screen has a **Turn Off Image Processing** switch. When it is on, Kobo downloads are only resized, made grayscale for black and white screens, and compressed, and users can't change their image settings. Use it when building books is too slow for your server.
+
+### Convert Epubs to Kepub for Kobo <TagBadge major={0} minor={9} patch={2} /> [#convert-epubs-to-kepub]
+
+Default: `Enabled`
+
+Kobos get kepub files, which let reading progress sync to the exact position. When off, books sync to the Kobo as plain epub, and reading progress only syncs to the chapter.
+
 ### Kepubify Path <TagBadge major={0} minor={9} patch={2} /> [#kepubify-path]
 
 Path to the `kepubify` executable, used by [Kobo Sync](/guides/features/kobo-sync) to convert epubs to kepubs. Kavita ships with the binary, you can override if you need to. Kavita tells you whether it can run the executable at the path you entered.
 
-### Folder Watching
->>>>>>> ddd8c71ad4a76113719621063805024c31bf2075
+### Folder Watching [#folder-watching]
 
 Default: `Enabled`
 

@@ -4,6 +4,7 @@ description: Use Kavita's PDF reader, built on Firefox's PDF viewer, with extras
 ---
 import Image from 'next-image-export-optimizer'
 import readerLayout from '../../../public/guides/readers/pdf-reader/pdf-reader-annotated.jpeg'
+import { TagBadge } from '../../../components/TagBadge'
 
 ## PDF Reader
 Kavita provides a basic PDF reader experience that mimics Firefox's pdf reader, with some enhancements like Dark mode. 
@@ -23,3 +24,6 @@ Kavita provides a basic PDF reader experience that mimics Firefox's pdf reader, 
 > 6. Change layout: Single, Left Right, Right Left 
 > 7. Dark/Light Mode
 > 8. Close Book
+
+### Continuous reading <TagBadge major={0} minor={9} patch={2} /> [#continuous-reading]
+When you reach the end of a chapter, the reader loads the next one without leaving the reader, in both the vertical and horizontal layouts. A **Scroll or click to read** card sits at each end of the chapter. The toolbar has **Previous Chapter** and **Next Chapter** buttons around the page controls, plus first, previous, next and last page buttons.

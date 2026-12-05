@@ -43,6 +43,8 @@ Clicking on the edit button will bring up the same dialog used to create the use
 
 Clicking on the edit button will bring up the same dialog used to create the user. See the [Roles](#roles) reference for what options are available to you.
 
+When you reset a user's password, **Force logout the user everywhere** is checked by default and signs them out of every session. Uncheck it to keep their sessions.
+
 ### Resend Invite
 ![Resend](../../../public/guides/admin-settings/admin-settings-users-resend.png "Resend Invite Button")
 <Callout type="info">
@@ -116,6 +118,8 @@ Restricts the user from managing their own account without an admin. This has ve
 ### Login
 
 Controls if a user is allowed to login or not. This allows an admin to disable the account, but not delete the users' stored settings and progress. 
+
+Removing Login (or the Admin role) signs the user out of their existing sessions. A user without Login can't use auth keys either, so OPDS, Kobo Sync and KOReader stop working for them.
 
 ### Promote
 
