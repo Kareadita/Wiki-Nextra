@@ -8,4 +8,7 @@ export default {
 	"smart-collections": "Smart Collections",
 	"faq": "K+ FAQ",
 	"changelog": "Changelog",
+	"features": {
+		"display": "hidden",
+	},
 }
