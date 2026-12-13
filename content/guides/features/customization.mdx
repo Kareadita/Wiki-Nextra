@@ -39,6 +39,11 @@ These used to be server settings. The upgrade to 0.9.2 copies the server's value
 
 
 ### External Source
-An external source is essentially another Kavita instance that you have access to (or your own with a different user).  To get started, access the customization modal from your side nav then click External Sources. Click Add and fill in the required information. The name is for what is rendered on the side nav, the API key is for your user on that server, and the domain. Once created, you can bind it to your Side Nav, like you'd do a Smart Filter. Note that this is explicitly for Kavita servers and will drive new enhancements in future updates. 
+An external source is essentially another Kavita instance that you have access to (or your own with a different user). To get started, access the customization modal from your side nav then click External Sources. Click Add and fill in the window that opens:
+- **Name**: what shows on the side nav. Each source needs its own name.
+- **Host**: the address of that server, starting with `http://` or `https://`, such as `https://kavita.example.com`. Each host can be added once.
+- **API Key**: an auth key of your user on that server, used to log you in. You don't need it when that server uses OIDC.
+
+Once created, you can bind it to your Side Nav, like you'd do a Smart Filter. Deleting a source also removes it from your Side Nav. Note that this is explicitly for Kavita servers and will drive new enhancements in future updates. 
 
 ![external_sources_add](../../../public/guides/features/external_sources_add.png)

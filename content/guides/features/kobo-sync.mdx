@@ -12,7 +12,7 @@ Kavita can be used as a sync server for your Kobo, taking over the role of the o
 
 ## Features
 
-- Sync epubs, archives, and image-based series/files to your Kobo
+- Sync epubs, PDFs, archives, and image-based series/files to your Kobo
 - Sync from libraries, collections, or reading lists
 - Optional forwarding of requests to the Kobo Store when Kavita does not handle them
 - Precise 2-way progress sync
@@ -74,6 +74,8 @@ Kobo Sync preferences are set per user, and can be found on the Account > Kobo S
 To prevent your Kobo from having to load *ALL* your books, you can restrict syncing to specific libraries, reading lists or collections.
 You can decide to sync all or only a selection for each source. Reading lists and collections will also be synced to your Kobo as tags.
 
+A reading list or collection that syncs to your Kobo has a **Kobo Sync** badge when you add a series or chapter to it, and Kavita warns you before you delete it.
+
 Smart filters will be supported in the future!
 
 <Callout type="warning">
@@ -86,17 +88,17 @@ Smart filters will be supported in the future!
 
 Default: `Enabled`
 
-Sends your On Deck (the chapters you are currently reading) to your Kobo as a tag named "On Deck". Turning it off removes the tag.
+Sends your On Deck to your Kobo as a tag named "On Deck". The tag holds one chapter per series: the first one you haven't finished. Finish chapter 4, and chapter 5 takes its place at the next sync. Turning it off removes the tag.
 
 ### Sync Item Limit
 
 The maximum number of items sent to your Kobo per sync request, between 25 and 100. Default: `100`
 
-### Forward to Kobo Store
+### Forward to Kobo
 
 Default: `Enabled`
 
-Requests for books outside your Kavita library are forwarded to the official Kobo Store. Disable this to stop your Kobo from talking to Kobo's servers.
+Keeps the Kobo Store features working on your Kobo: buying books, Discover, and seeing your Kobo purchases next to your Kavita library. Disable this to stop your Kobo from talking to Kobo's servers.
 
 ### Progress Sync
 
@@ -110,7 +112,7 @@ Annotations for chapters are synced between Kavita and Kobo.
 
 ### Review sync
 
-A review you write on your Kobo is saved in Kavita, and your Kobo shows Kavita's reviews for the book. Other users' reviews show only when their social preferences share them. With Kavita+ <KavitaPlusBadge />, external reviews show too.
+A review you write on your Kobo is saved in Kavita. A star rating without a review is saved too, as the chapter's rating. Your Kobo shows Kavita's reviews for the book. Other users' reviews show only when their social preferences share them. With Kavita+ <KavitaPlusBadge />, external reviews show too.
 
 ### Recommendations <KavitaPlusBadge /> [#recommendations]
 
@@ -132,7 +134,7 @@ Each Kobo that syncs shows in the Kobo Devices table on the Kobo Sync settings p
 
 ## Configure a Kobo [#configure-a-kobo]
 
-Archives (cbz, cbr, ...) and image chapters are converted into a fixed-layout kepub when your Kobo downloads them: one page per screen, right-to-left page order for manga (from the series' reading profile), the chapter's cover, and a table of contents. The table of contents has one entry per page up to 30 pages, otherwise one per 20 pages, or one per chapter for a volume made of several archives. Each page is processed for that Kobo's screen with the settings below.
+Archives (cbz, cbr, ...), PDFs and image chapters are converted into a fixed-layout kepub when your Kobo downloads them: one full-screen page at a time, right-to-left page order for manga (from the series' reading profile), the chapter's cover, and a table of contents with an entry for every page. PDF pages are turned into images first. Each page is processed for that Kobo's screen with the settings below.
 
 The first time a Kobo syncs, Kavita picks a preset from its model. The settings, from the gear in the Kobo Devices table:
 
@@ -158,15 +160,6 @@ An admin sets the defaults a new Kobo starts with, and can turn image processing
 <Callout type="info">
     Changes apply to new downloads only. A book already on your Kobo keeps its old settings: remove it from the Kobo and download it again.
 </Callout>
-
-### Converted pages look small
-
-On the Kobo, a converted comic shows the reading header and footer on every page but the cover, and the page shrinks to fit between them. This is a Kobo reading setting:
-
-- While reading, tap the middle of the screen, tap the gear (Reading settings), change the footer display and turn off the progress bar.
-- For page numbers in the margin, go to Settings > Reading settings and uncheck "Show Adobe EPUB page numbers".
-
-With the header, footer and page numbers off, the page fills the screen height.
 
 ### Restore removed books
 

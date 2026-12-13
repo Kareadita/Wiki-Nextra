@@ -71,7 +71,7 @@ Once a series is matched (by any tier), Kavita still needs to find the correct v
 
 1. **Find the volume**: If the CBL entry has a volume number, Kavita looks for a volume in the matched series whose number range includes that value. If no volume is specified, Kavita uses the loose-leaf volume (where issues not assigned to a specific volume live).
 
-2. **Find the issue**: Within the target volume, Kavita looks for a chapter whose range matches the CBL issue number, first by exact string match, then by numeric match.
+2. **Find the issue**: Within the target volume, Kavita looks for a chapter whose range matches the CBL issue number, first by exact string match, then by numeric match. `½` counts as `0.5`. Issues with letters or symbols, like `5AU` or `∞`, only match exactly, so a CBL `0` never picks `5AU`.
 
 3. **Fallbacks**: If no specific volume was requested and the issue isn't found in the loose-leaf volume, Kavita checks the specials volume and then searches across all volumes as a last resort.
 

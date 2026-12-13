@@ -3,6 +3,7 @@ title: Comics (Flexible)
 description: File naming for the Comic (Flexible) library type, and how to mark a comic as a special.
 ---
 import { Callout } from 'nextra/components'
+import { TagBadge } from '../../../components/TagBadge'
 
 
 # Comics (Flexible)
@@ -50,6 +51,9 @@ Library Root
 | `Teen Titans v1 001 (1966-02) (digital) (OkC.O.M.P.U.T.O.-Novus).cbz` | Teen Titans | 1 | 1 |
 | `Batgirl Vol.2000 #57 (December, 2004).cbz` | Batgirl | 2000 | 57 |
 | `Batgirl T2000 #57.cbz` | Batgirl | 2000 | 57 |
+| `Saga Volume 01.cbz` | Saga | 1 | |
+| `Saga Vol. 1-5.cbz` | Saga | 1-5 | |
+| `Saga - Ch. 5.cbz` | Saga | | 5 |
 | `Saga Tome 2.cbz` | Saga | 2 | |
 | `Saga v01 c001-006.cbz` | Saga | 1 | 1-6 |
 | `Chevaliers d'Héliopolis T3 - Rubedo, l'oeuvre au rouge (Jodorowsky & Jérémy).cbz` | Chevaliers d'Héliopolis | 3 | |
@@ -59,16 +63,33 @@ Library Root
 
 There are more cases in [our tests](https://github.com/Kareadita/Kavita/blob/develop/Kavita.Services.Tests/Parsing/ComicParsingTests.cs).
 
+## Odd issue numbers <TagBadge major={0} minor={9} patch={2} /> [#odd-issue-numbers]
+
+Put a `#` in front of an issue that isn't a plain number.
+
+| File | Series | Chapter |
+|---|---|---|
+| `Saga #½.cbz` | Saga | 0.5 |
+| `Saga #1½.cbz` | Saga | 1.5 |
+| `Saga #5AU.cbz` | Saga | 5AU |
+| `Saga #19.HU.cbz` | Saga | 19.HU |
+| `Saga #PR-10.cbz` | Saga | PR-10 |
+| `Saga #X.cbz` | Saga | X |
+| `Saga #∞.cbz` | Saga | ∞ |
+| `Saga #1A.cbz` | Saga | 1 |
+
+A single letter after the number, as in `#1A` and `#1B`, is read as a variant cover, so those files join issue 1.
+
 ## Markers that work in Manga but not here
 
 This library has its own rules, so some [Manga markers](/guides/scanner/managefiles#volumes) go wrong.
 
 | File | What you get | Use instead |
 |---|---|---|
-| `Saga Volume 01.cbz` | A series named `Saga Volume` | `Saga v01.cbz` or `Saga Vol. 1.cbz` |
 | `Saga c7.cbz` | A special in a series named `Saga c7` | `Saga #7.cbz` or `Saga 007.cbz` |
-| `Saga - Ch. 5.cbz` | A series named `Saga - Ch.` | `Saga - Chapter 5.cbz` |
+| `Saga ch5.cbz` | A special | `Saga Ch. 5.cbz` |
 | `Saga Issue 5.cbz` | A series named `Saga Issue` | `Saga Issue #5.cbz` |
+| `Saga Issue #X.cbz` | A series named `Saga Issue` | `Saga #X.cbz` |
 | `Saga 001-006.cbz` | Chapter 1 only | `Saga v01 c001-006.cbz` |
 | `Saga S01.cbz` | A special in a series named `Saga S01` | `Saga v01.cbz` |
 | `Saga 第25话.cbz`, `Saga 시즌2.cbz` | A special in a series with that whole name | Set `Series` and `Number` in [metadata](/guides/scanner/managefiles#using-metadata) |

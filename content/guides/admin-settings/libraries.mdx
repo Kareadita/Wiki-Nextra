@@ -47,7 +47,7 @@ This is a custom built library for Loose Image libraries.
 
 - Only supports image files
 - Can parse Volume and chapter number (using Manga naming conventions) from Folders for grouping
-- Series name is assumed to be the top level folder
+- Series name comes from the folders above the image, skipping volume, chapter and season folders ([how it works](/guides/scanner/image))
 - `SP` markers and `Specials` folders have no special meaning, and a [loose image](/guides/scanner/image#common-mistakes) becomes its own special
 - Does not support any file-based metadata (sidecar files)
 - Supports Kavita+ features: Metadata, Scrobbling
@@ -78,11 +78,15 @@ To add a library click on the "Add Library" button
 ![LibraryAddScreen](../../../public/guides/admin-settings/admin-settings-library-add-library.png "Add Library Screen")
 Fill out the name you want your library known by. This is what you will select when adding libraries to users. 
 
-Select the type of library you are trying to create from the dropdown, then press next.
+Select the type of library you are trying to create from the dropdown, check the file types, then press next.
 
 <Callout type="error">
   Library type is an important field, read about them [above](#book).
 </Callout>
+
+#### File types
+
+This controls what kind of files the scanner will look for when adding to the library. Kavita turns on the ones that suit the library type. Use this for example if you want to turn off PDF's from showing up in a comic library. Or if you're having cover.jpg's creating a new series, you can turn off 'image'. 
 
 ### Folders
 ![LibraryAddFolders](../../../public/guides/admin-settings/admin-settings-library-add-library-folder.png "Add Library Folders")
@@ -93,11 +97,24 @@ Pick the folders you want added to your library using the folder picker. A libra
   Docker users: If you don't see your mounted folder at first make sure to check `/` for it. 
 </Callout>
 
+#### Folder warnings <TagBadge major={0} minor={9} patch={2} /> [#folder-warnings]
+
+Kavita checks each folder as soon as you pick it, and shows a warning under it when a scan would find little or nothing:
+
+- The folder doesn't exist on the server, can't be read, or is empty.
+- Files sit directly in the root folder. Kavita only reads files inside a series folder.
+- The folder holds no files Kavita can read, or only types this library skips. For example, a folder of PDFs in a library with Pdf turned off shows links to turn Pdf on or change the library type.
+- Your exclude patterns match every file.
+
+The warnings don't stop you from saving the library.
+
 #### Network shares on Windows <TagBadge major={0} minor={9} patch={2} /> [#network-shares-on-windows]
 
 A Windows server can use a network share by its UNC path, for example `\\NAS\Comics`, without mapping it to a drive letter first. Type the path into the folder picker's path box. Before 0.9.2, Kavita cut `\\NAS\Comics` down to `\NAS\Comics`, which Windows read as `C:\NAS\Comics`.
 
 #### Folder Watching <TagBadge major={0} minor={9} patch={2} /> [#folder-watching]
+
+![LibraryFolderWatching](../../../public/guides/admin-settings/admin-settings-library-folder-watching.png "Folder Watching and its status on an existing library")
 
 Folder watching lets Kavita know when a file has been added or modified in your library and update it in your Kavita instance. A folder is scanned 30 seconds after its last change, and at most 10 minutes after the first change if changes keep coming. A polled library also waits for its next pass.
 
@@ -108,7 +125,7 @@ Pick how this library watches:
 - **Polling**: checks the folders on a schedule. Slower than File Watcher, but works everywhere.
 - **Off**: changes are picked up by the scheduled scan or a manual scan.
 
-The **Status** line below it shows what is happening now, with a **Retry** button if the library fell back to Polling. See [Folder Watching](/guides/scanner/folder-watching) for how each mode works.
+Once the library exists, the **Status** line below it shows what is happening now, with a **Retry** button if the library fell back to Polling. See [Folder Watching](/guides/scanner/folder-watching) for how each mode works.
 
 If libraries share folders, a folder in two libraries is polled if either library polls.
 
@@ -116,20 +133,8 @@ If libraries share folders, a folder in two libraries is polled if either librar
   File Watcher does not work on Docker on a network share, Docker Desktop host folders (including Docker on Windows over WSL2), Windows network shares (UNC paths and mapped network drives) or FUSE pools. Automatic uses Polling on these instead. [See Issue on Github](https://github.com/Kareadita/Kavita/issues/1714)
 </Callout>
 
-### Library Cover
-![LibraryAddCovers](../../../public/guides/admin-settings/admin-settings-library-add-library-cover.png "Add Library Cover")
-
-This step isn't required but allows you to upload a small cover image to use to customize the icon when the library is displayed. 
-
-Using too large of a file here can slow down the server. 32x32 is recommended
-
 ### Advanced Settings
 ![LibraryAdvanced](../../../public/guides/admin-settings/admin-settings-library-add-library-advanced.png "Library Advanced Settings")
-
-#### File types
-
-This controls what kind of files the scanner will look for when adding to the library. Use this for example if you want to turn off PDF's from showing up in a comic library. Or if you're having cover.jpg's creating a new series, you can turn off 'image'. 
-
 
 #### Exclude Patterns
 A set of [Glob syntax](https://github.com/dazinator/DotNet.Glob/blob/develop/README.md#patterns) that will ignore scanning/processing of files and folders. 
@@ -167,3 +172,10 @@ Should series from the library be included on the Dashboard? This affects all ca
 #### Include in Search
 
 Should series and any derived information (genres, people, files) from the library be included in search results?
+
+## Library Cover
+![LibraryAddCovers](../../../public/guides/admin-settings/admin-settings-library-add-library-cover.png "Library Cover")
+
+A library can have its own small cover image, which replaces the icon shown for it. Adding a library has no cover step: once the library exists, edit it and open the Cover Image tab.
+
+Using too large of a file here can slow down the server. 32x32 is recommended

@@ -150,7 +150,7 @@ In-depth overview on how the scan loop works
 
 #### Notes
 - Having multiple series in one folder is not supported but does work. There are some caveats to this. If there exists a series in that folder that utilizes the LocalizedSeries ComicInfo tag, then the series may group unexpectedly. This will be informed to the user via the Log file. In addition, a change in a folder shared by several series makes Folder Watching run a library scan instead of a series scan, so the change is picked up, just more slowly.
-- If a series folder is no longer on the disk, a library scan deletes the series, as long as the drive is still mounted. A series scan does not: it stops and asks you to delete the series or scan the library.
+- If a series folder is no longer on the disk, a library scan deletes the series, as long as the drive is still mounted. A series scan does not: it stops and asks you to delete the series or scan the library. If a library scan finds no files it can read at all, it deletes nothing, in case something is wrong with the folder. Delete those series yourself in the UI if they are really gone.
 - Renaming or moving a file is picked up by a scan, because the old name is missing from the folder. Creating a blank `.txt` file no longer forces a re-read, since a scan only compares files the library can read. A library using [Polling](/guides/scanner/folder-watching#polling) is different: it uses folder times to decide which folders to check between scans.
 
 ## Good to Know
@@ -200,10 +200,12 @@ If a file's `Series` matches one series and its `LocalizedSeries` matches anothe
 
 ## What a Scan Reports <TagBadge major={0} minor={9} patch={2} /> [#what-a-scan-reports]
 
-Scans show in the event widget in the navigation bar, so you don't need to read the logs.
+Scans show in the event widget in the navigation bar, so you don't need to read the logs. In this one, two series and a new volume were added, one series was deleted from the disk, and two files had no usable series name:
 
-- **Summary:** when a scan ends, it lists `Series added`, `Series removed`, `Series failed`, `Chapters added`, `Chapters updated` and `Chapters removed`, or `No changes`.
-- **Problem files:** `Problem files: 3 (1 new)` counts files with a [media issue](/guides/admin-settings/mediaissues). Use `Show problem files` or `Open Media Issues` to see them.
-- **Queued scans:** scans run one at a time, in the order they were asked for. A second request shows as queued until its turn.
+![scan-result](../../public/guides/scanner/scan-result.png "The result of a library scan in the event widget")
+
+- **Summary:** when a scan ends, it lists `Series added`, `Series removed`, `Series failed`, `Chapters added`, `Chapters updated` and `Chapters removed`, or `No changes`. A library that still has no series shows `Found no series` with an **Open library settings** button, and a scan that failed shows `Scan failed`.
+- **Problem files:** `Problem files: 2 (1 new)` counts files the scan couldn't add. A file that was added but has a [media issue](/guides/admin-settings/mediaissues), such as a damaged `.cbz` with a readable file name, only shows on the Media Issues page. Use `Show problem files` or `Open Media Issues` to see them.
+- **Queued scans:** scans run one at a time, in the order they were asked for. A second request shows as queued until its turn. If you ask for a library scan while a scan of one of its series is waiting, the library scan takes its place, since it covers that series too.
 - **Up Next:** `Check {folder}` is a scan waiting on a change that [Folder Watching](/guides/scanner/folder-watching) saw.
 - **Errors:** `{library} scan failed`, `Scan of "{series}" in {library} failed`, `Couldn't update {series}` and `Couldn't remove deleted series from {library}`. If one library fails during a scan of all libraries, the others are still scanned.
