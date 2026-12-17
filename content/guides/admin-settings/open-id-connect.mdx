@@ -216,7 +216,7 @@ When using Pocket ID the `Sync user settings` will only sync after a full logout
 
 - **You do not have the required roles assigned to access this application**: If this error keeps popping up, your idp is not sending the roles where Kavita is looking for them. Check your configuration with the notes above
 
-- **Your identity provider's signing certificate is invalid or expired**: From 0.9.2 Kavita checks the key your idp signs its tokens with and refuses the login if it isn't valid. Renew or replace the signing certificate in your idp.
+- **Your identity provider's signing certificate is invalid or expired**: From 0.9.2 Kavita checks the key your idp signs its tokens with and refuses the login if it isn't valid. Renew or replace the signing certificate in your idp then restart Kavita.
 
 - **This account is disabled**: The Kavita account doesn't have the `Login` role. Give it the role in your idp if roles are synced, or on the [Users](/guides/admin-settings/users#roles) page if they aren't.
 
