@@ -1,12 +1,14 @@
 ---
-description: Schedule library scans, backups and cleanup with cron, and run one-off tasks like converting media to a new format or busting the Kavita+ cache.
+description: Schedule library scans, backups and cleanup with cron, and run one-off tasks like converting media to a new format or downloading the logs.
 ---
 import { Callout } from 'nextra/components'
+import { TagBadge } from '../../../components/TagBadge'
 
 # Tasks Tab
-![Media](../../../public/guides/admin-settings/admin-settings-tasks.png "Tasks page in Admin Settings")
 
 ## Recurring Tasks
+
+![Recurring Tasks](../../../public/guides/admin-settings/admin-settings-tasks.png "Recurring tasks in Admin Settings")
 
 Recurring tasks can customize their run time with cron jobs. [Check your cron](https://www.crontab.guru) syntax first before saving. 
 
@@ -28,21 +30,21 @@ You can set the frequency that you want Kavita to backup its database and files.
 
 Kavita has a handful of processes that it needs to clean up eventually. This does tasks like reclaiming disk space and clearing out temp files.
 
+#### Reading List Sync
+Checks [reading lists imported from a url or the CBL repo](/guides/features/readinglists#creating-a-reading-list-via-cbl) for updates. Defaults to daily at 4 AM.
+
+#### Reading List & Collection Covers <TagBadge major={0} minor={9} patch={2} /> [#reading-list-collection-covers]
+Rebuilds the cover Kavita makes for a reading list or collection that has no custom cover, from its items' covers. Defaults to daily at 5 AM, an hour after the Reading List Sync.
+
 ## Ad-hoc Tasks
+
+![Ad-hoc Tasks](../../../public/guides/admin-settings/admin-settings-tasks-adhoc.png "Ad-hoc tasks in Admin Settings")
 
 These are one-off tasks that you are able to run at any time. They do not have a schedule. 
 
 #### Convert Media to Target Encoding
 
 If you have changed the [Save Media As](/guides/admin-settings/media#save-media-as) to a different format you'll need to run this task to do a 1 time convert to use your target format.
-
-#### Bust Cache
-
-For Kavita+ users to clear out the K+ cache. This might be needed if a series matches the wrong series and keeps showing back up.
-
-#### Bust Locale Cache
-
-This can fix issues with localization strings not showing correctly after an update.
 
 #### Clear Reading Cache
 
@@ -52,6 +54,10 @@ Clears files that Kavita has extracted that are sitting on disk. Can be useful i
 
 Removes any series that users have fully read that are within their 'Want to Read' list. This is part of the [Cleanup](#cleanup) tasks that run and does not need to be manually triggered. 
 
+#### General Cleanup
+
+Same as the [Cleanup](#cleanup) scheduled task, but lets you run it on demand. It can be heavy, so avoid running it during a scan or while people are reading.
+
 #### Backup Database
 
 Same as the [Kavita Backup](#kavita-backup) scheduled task, but lets you run it on demand.
@@ -60,9 +66,13 @@ Same as the [Kavita Backup](#kavita-backup) scheduled task, but lets you run it 
 
 Compiles all log files into a zip and downloads it. Useful if you're remote to your instance and need logs.
 
-#### Analyze Files
+#### Create Debug Export <TagBadge major={0} minor={9} patch={2} /> [#create-debug-export]
 
-Legacy scan option that starts a long-running task that will analyze files to generate extension and size. For users that had Kavita before 0.7.0 installed. 
+Builds a zip for the Kavita team when you report a problem: the database, the last 5 days of logs, and system info (OS, disk speed, Kavita+ status). Passwords, API keys, emails, usernames and IP addresses are replaced. File paths, library names and series names are kept. When it is ready, the event widget shows **Debug export ready** with a **Download** button. The zip is deleted after 24 hours.
+
+#### Sync Themes
+
+Updates the themes you downloaded through Kavita when a newer version made for your Kavita version is available.
 
 ####  Check for Updates 
 

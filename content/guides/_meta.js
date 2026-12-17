@@ -13,4 +13,10 @@ export default {
 	"updating": {
 		"display": "hidden",
 	},
+	"installation": {
+		"display": "hidden",
+	},
+	"opds": {
+		"display": "hidden",
+	},
 }
