@@ -1,0 +1,43 @@
+---
+description: "Read Kavita on Android, iPhone and iPad with TapTap: add your server over OPDS and sync read progress."
+---
+import { Callout } from 'nextra/components'
+
+# TapTap
+
+[TapTap](https://nion.kr/en/apps/taptap) is a comic and ebook reader for Android, iOS and iPadOS.
+It browses and downloads from Kavita over OPDS, and uses the Kavita API for book details and two-way read progress sync for comics.
+It also offers on-device AI upscaling for comic pages and text-to-speech for EPUB and TXT.
+
+## Installation
+
+Download TapTap from the [App Store](https://apps.apple.com/app/id6816148181) or [Google Play](https://play.google.com/store/apps/details?id=kr.nion.taptap).
+Android 7.0 or later and iOS/iPadOS 15.0 or later are required.
+
+## Setup
+
+In TapTap, open the **Online** tab, tap **+** in the top-right corner, choose **Add account**, then **OPDS**. Then use one of the two options below.
+
+### Option 1: OPDS URL with API key (recommended)
+
+1. Sign in to Kavita in a browser.
+2. Open **User Settings** and go to the **Auth Keys / OPDS** tab.
+3. Copy your OPDS URL. It looks like `http://your-kavita-host:5000/api/opds/<your-key>`.
+4. In TapTap, paste it into **URL** and turn on **Connect anonymously**.
+5. Tap **Connect**, then **Save**.
+
+TapTap stores the key separately and uses it for book details and read progress sync. You will not be asked for your password.
+
+### Option 2: Username and password
+
+1. Enter your Kavita address in **URL**. Pick **Kavita** in the **Port** dropdown to fill in `5000`.
+2. Enter your Kavita **Username** and **Password**.
+3. Tap **Connect**, then **Save**. TapTap signs in and fetches your API key.
+
+<Callout type="warning">
+  Use HTTPS when connecting from outside your local network.
+</Callout>
+
+## Pricing
+
+TapTap is free to download with a 7-day trial. After that, a one-time purchase unlocks full access. It is not a subscription.
