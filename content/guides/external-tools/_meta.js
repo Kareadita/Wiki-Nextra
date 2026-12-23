@@ -9,5 +9,6 @@ export default {
 	"sigil": "Sigil",
 	"obsidian-importer": "Obsidian",
 	"cbz-cover-manager": "CBZ Cover Manager",
-	"cbz-missing-sequence-checker": "CBZ Missing Sequence Checker"
+	"cbz-missing-sequence-checker": "CBZ Missing Sequence Checker",
+	"mangashelf": "mangashelf"
 }
