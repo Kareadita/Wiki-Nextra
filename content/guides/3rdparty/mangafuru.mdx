@@ -1,0 +1,21 @@
+---
+description: Connect MangaFuru on iPhone or iPad to your Kavita server with an Auth Key and open manga or EPUB novels from your library.
+---
+
+# MangaFuru
+
+[MangaFuru](https://apps.apple.com/us/app/id6786539287) added a built-in Kavita connection in version 1.2.4. You can connect up to five Kavita accounts.
+
+## Connect your server
+
+1. Open your Kavita server in a browser and sign in with the account you want to use. Check that you can open a book from the library.
+2. In **User Settings**, open **Auth Keys / OPDS** and create an [Auth Key](/guides/user-settings/3rdpartyclients/) for MangaFuru. Copy the key and keep it private.
+3. On your iPhone or iPad, open **Settings → Sources → Add a personal server → Kavita** in MangaFuru.
+4. Enter a display name, your server address and the Auth Key. Use the address you opened in step 1, including any base path. Leave off the OPDS feed path.
+5. Connect, then open the server in **Browse**. Select a manga or an EPUB novel your account can access and open it to check the connection.
+
+## Troubleshooting
+
+If the server is unreachable, try opening its address in a browser on the same device and network. If the server rejects the key, check that it belongs to this server and has not been revoked.
+
+The app stores the key in the device Keychain. After restoring a MangaFuru backup, enter the key again to reconnect. Local EPUB imports and LNReader-format web novel sources are separate from the Kavita connection.
